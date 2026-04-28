@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación Educativa Fullstack | U.E.P Jesús El Salvador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --accent: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        h1 { margin: 0; color: var(--primary); font-size: 2rem; }
+        .school-info { color: var(--text-light); font-size: 0.9rem; margin-top: 10px; }
+
+        /* Selector de Años con Scroll Horizontal en móvil */
+        .year-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        .btn-year {
+            padding: 12px 24px;
+            border: 2px solid transparent;
+            background: var(--card-bg);
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.3s all cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-light);
+        }
+
+        .btn-year:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-year.active { background: var(--primary); color: white; box-shadow: 0 10px 15px -3px rgba(30, 64, 175, 0.3); }
+
+        /* Grid de Estrategias */
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .strategy-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .badge-date {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .data-group { margin-bottom: 18px; }
+        .label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+        .content { font-size: 0.95rem; line-height: 1.6; color: var(--text-dark); }
+
+        .eval-box {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: auto;
+        }
+
+        .points-tag {
+            float: right;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .indicators-list { font-size: 0.85rem; color: #475569; margin-top: 10px; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>U.E.P. "Jesús El Salvador"</h1>
+        <div class="school-info">Docente: Mayin Corro | Año Escolar 2025-2026 | Momento III</div>
+    </header>
+
+    <div class="year-nav">
+        <button class="btn-year active" onclick="updateView('1ERO')">1er Año</button>
+        <button class="btn-year" onclick="updateView('2DO')">2do Año</button>
+        <button class="btn-year" onclick="updateView('4TO_GHC')">4to Año GHC</button>
+        <button class="btn-year" onclick="updateView('4TO_FSN')">4to Año FSN</button>
+        <button class="btn-year" onclick="updateView('5TO_GHC')">5to Año GHC</button>
+        <button class="btn-year" onclick="updateView('5TO_FSN')">5to Año FSN</button>
+    </div>
+
+    <div class="strategies-grid" id="mainContent">
+        </div>
+</div>
+
+<script>
+    const planningData = {
+        "1ERO": [
+            {
+                fecha: "11-05-2026 al 15-05-2026",
+                tema: "El arte como lenguaje de comunicación y expresión de la identidad cultural",
+                tejido: "Patrimonio viviente: artistas y artesanos de la comunidad local. Museo digitales: recorridos virtuales sobre el patrimonio artístico venezolano.",
+                estrategia: "Diorama de Identidad Cultural (Museo en una caja)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Uso del elemento tridimensional (5pts), Creatividad (3pts), Cuaderno e investigación (3pts), Socialización (5pts), Acuerdos de convivencia (4pts)"
+            },
+            {
+                fecha: "01-06-2026 al 05-06-2026",
+                tema: "La imagen y el color en el patrimonio regional y nacional",
+                tejido: "Identificación de los bienes patrimoniales (naturales y arquitectónicos) de la comunidad. El artesano y el artista local como sujetos de preservación cultural.",
+                estrategia: "Catálogo Visionario de Color (basado en un patrimonio cultural de la humanidad)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Elaboración del catálogo (3pts), Identificación de paleta (3pts), Teoría del color (4pts), Socialización (4pts), Cuaderno (2pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "Junio 2026",
+                tema: "Tesoros Humanos Vivos: Definición, importancia y rol en la transmisión generacional.",
+                tejido: "La comunicación visual y el diseño de afiches: Jerarquías, tipografía y síntesis de la información.",
+                estrategia: "Afiche ilustrado sobre una Entrevista a un tesoro humano (artesano o familiar)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Realización de entrevista (4pts), Extraer síntesis (4pts), Diseño de afiche (4pts), Creatividad (4pts), Acuerdos (4pts)"
+            }
+        ],
+        "2DO": [
+            {
+                fecha: "11-05-2026 al 15-05-2026",
+                tema: "La reivindicación del patrimonio histórico y su diálogo con las nuevas tendencias.",
+                tejido: "De lo ancestral a lo digital: evolución de las manifestaciones artístico-culturales. Cine y fotografía: el registro audiovisual como memoria histórica del país.",
+                estrategia: "Rally fotográfico de monumentos arquitectónicos o naturales",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Búsqueda del monumento (5pts), Investigación (2pts), Fotos alusivas (3pts), Socialización (6pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "01-06-2026 al 05-06-2026",
+                tema: "Semiótica urbana y comunicación visual: El muralismo y el diseño gráfico como herramientas de marketing patrimonial.",
+                tejido: "Diseño gráfico y muralismo: el arte urbano como patrimonio contemporáneo. Evolución del lenguaje visual.",
+                estrategia: "Campaña de marketing patrimonial (Infografía digital)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Lenguaje promocional (5pts), Uso de herramientas (Canva/Ps/Ai) (6pts), Socialización (5pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "Junio 2026",
+                tema: "La imagen en movimiento como documento social: El cine y la fotografía en la reconstrucción de la memoria histórica venezolana.",
+                tejido: "Análisis crítico de producciones cinematográficas y fotográficas nacionales.",
+                estrategia: "Debate sobre el arte urbano",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Argumentación (5pts), Investigación previa (3pts), Organización del debate (8pts), Acuerdos (4pts)"
+            }
+        ],
+        "4TO_GHC": [
+            {
+                fecha: "11-05-2026 al 15-05-2026",
+                tema: "El espacio geográfico como recurso: Localización, linderos y mapeo de las actividades económicas en nuestra comunidad.",
+                tejido: "Cartografía participativa, coordenadas geográficas y sectores de la economía local.",
+                estrategia: "Croquis de las potencialidades productivas de la localidad",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Elaboración del croquis (5pts), Leyenda/Instrucciones (6pts), Socialización (5pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "01-06-2026 al 05-06-2026",
+                tema: "Cronología de la economía venezolana: Del café y el cacao al 'reventón' petrolero y sus consecuencias sociales.",
+                tejido: "Concesiones petroleras, éxodo campesino, renta petrolera e indicadores económicos básicos (PIB, inflación).",
+                estrategia: "El mapa del valor (Infografía secuencial)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Sigue instrucciones (2pts), Estaciones (insumo, proceso, costo, destino) (8pts), Socialización y propuesta (6pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "Junio 2026",
+                tema: "Seguridad vs. Soberanía Alimentaria: La recuperación de los saberes ancestrales y el uso de tecnologías.",
+                tejido: "Biotecnología vs. Semilla Autóctona, leyes de semillas en Venezuela, desarrollo sustentable y oratoria.",
+                estrategia: "Debate sobre la importancia de la semilla",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Argumentación (10pts), Dominio del tema (6pts), Acuerdos (4pts)"
+            }
+        ],
+        "4TO_FSN": [
+            {
+                fecha: "11-05-2026 al 15-05-2026",
+                tema: "Simbolismo patrio y el rol en el Orden Cerrado.",
+                tejido: "Identidad y Protocolo: La mística de los símbolos patrios en la ejecución del Orden Cerrado.",
+                estrategia: "Guía de Instrucción individual",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Claridad y coherencia (6pts), Expresión y redacción (5pts), Dominio de teoría (5pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "01-06-2026 al 05-06-2026",
+                tema: "El rol del estudiante en la formación para el orden cerrado.",
+                tejido: "Liderazgo y Obediencia Consciente: El rol del estudiante en la formación de cuadros de mando.",
+                estrategia: "Flyer informativo",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Definición del rol (5pts), Diseño e innovación (6pts), Síntesis y claridad (5pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "Junio 2026",
+                tema: "El Orden Cerrado y destrezas militares: de la teoría a la práctica.",
+                tejido: "De la instrucción a la disciplina: Coordinación, voces de mando y desplazamientos tácticos.",
+                estrategia: "Circuito de respuestas tácticas (Ejercicio teórico-práctico)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Organización de estaciones (10pts), Ejecución de desplazamientos (6pts), Acuerdos (4pts)"
+            }
+        ],
+        "5TO_GHC": [
+            {
+                fecha: "11-05-2026 al 15-05-2026",
+                tema: "El espacio Tierra, soberanía y geohistoria en Venezuela.",
+                tejido: "El método geohistórico y la cartografía social: El diagnóstico de la comunidad para la construcción de la soberanía territorial.",
+                estrategia: "Cartografía Social",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Método geohistórico (5pts), Elaboración de leyenda dinámica (8pts), Acuerdos (4pts), Otros (3pts)"
+            },
+            {
+                fecha: "01-06-2026 al 05-06-2026",
+                tema: "Recursos pesqueros y acuícolas de Venezuela.",
+                tejido: "Venezuela azul: Potencialidades de los recursos pesqueros y acuícolas, biodiversidad marina y seguridad alimentaria.",
+                estrategia: "Campaña visual publicitaria en formato físico (Instagram/Tiktok)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Creación de publicación (5pts), Concientización (3pts), El gancho/curiosidad (4pts), Socialización (4pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "Junio 2026",
+                tema: "Nuestros recursos forestales: aprovechamiento con conciencia ambiental.",
+                tejido: "La reserva forestal y el pulmón del país: Servicios ecosistémicos, legislación ambiental y aprovechamiento sustentable.",
+                estrategia: "Mapa mental de los servicios ecosistémicos",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Socialización (4pts), Instrucciones del mapa (2pts), Contenido (suelo, agua, oxígeno, cultural) (10pts), Acuerdos (4pts)"
+            }
+        ],
+        "5TO_FSN": [
+            {
+                fecha: "11-05-2026 al 15-05-2026",
+                tema: "Simbolismo patrio y el rol en el Orden Cerrado.",
+                tejido: "Identidad y Protocolo: La mística de los símbolos patrios en la ejecución del Orden Cerrado.",
+                estrategia: "Guía de Instrucción individual",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Coherencia y pulcritud (6pts), Respeto y valores (5pts), Dominio de teoría (5pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "01-06-2026 al 05-06-2026",
+                tema: "El rol del estudiante en la formación para el orden cerrado.",
+                tejido: "Liderazgo y Obediencia Consciente: El rol del estudiante en la formación de cuadros de mando.",
+                estrategia: "Flyer informativo",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Definición del rol (5pts), Diseño innovador (6pts), Síntesis (5pts), Acuerdos (4pts)"
+            },
+            {
+                fecha: "Junio 2026",
+                tema: "El Orden Cerrado y destrezas militares: de la teoría a la práctica.",
+                tejido: "De la instrucción a la disciplina: Coordinación, voces de mando y desplazamientos tácticos.",
+                estrategia: "Circuito de respuestas tácticas (Ejercicio teórico-práctico)",
+                instrumento: "Rúbrica",
+                puntos: "20",
+                indicadores: "Organización de estaciones (10pts), Rapidez y precisión (6pts), Acuerdos (4pts)"
+            }
+        ]
+    };
+
+    function updateView(yearKey) {
+        const grid = document.getElementById('mainContent');
+        const buttons = document.querySelectorAll('.btn-year');
+        
+        // Actualizar UI botones
+        buttons.forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('onclick').includes(yearKey));
+        });
+
+        // Limpiar y renderizar
+        grid.innerHTML = '';
+        
+        planningData[yearKey].forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'strategy-card';
+            card.innerHTML = `
+                <span class="badge-date">${item.fecha}</span>
+                
+                <div class="data-group">
+                    <span class="label">Tema Generador</span>
+                    <div class="content">${item.tema}</div>
+                </div>
+
+                <div class="data-group">
+                    <span class="label">Tejido Temático</span>
+                    <div class="content">${item.tejido}</div>
+                </div>
+
+                <div class="data-group">
+                    <span class="label">Estrategia Evaluativa</span>
+                    <div class="content" style="font-weight: 700; color: var(--primary);">${item.estrategia}</div>
+                </div>
+
+                <div class="eval-box">
+                    <span class="points-tag">${item.puntos} PTS</span>
+                    <span class="label">Instrumento: ${item.instrumento}</span>
+                    <div class="indicators-list">
+                        <strong>Indicadores:</strong><br>
+                        ${item.indicadores}
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // Inicializar
+    updateView('1ERO');
+</script>
+
+</body>
+</html>
